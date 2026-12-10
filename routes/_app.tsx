@@ -4,7 +4,7 @@ import { Partial } from "fresh/runtime";
 //import VtuberList from "../components/VtuberList.tsx";
 import { HomeMenu } from "../components/HomeMenu.tsx";
 import { Footer } from "../components/Footer.tsx";
-export default define.page(function App({ Component } : any) {
+export default define.page(function App({ Component }: any) {
   return (
     <html>
       <script src="/scripts.js"></script>
@@ -62,11 +62,13 @@ export default define.page(function App({ Component } : any) {
                 className="drawer-overlay"
               >
               </label>
-              {/*<ul className="menu bg-base-200 min-h-full flex p-4">
+              {
+                /*<ul className="menu bg-base-200 min-h-full flex p-4">
                 <li>
                   <VtuberList></VtuberList>
                 </li>
-              </ul>*/}
+              </ul>*/
+              }
             </div>
           </div>
         </div>

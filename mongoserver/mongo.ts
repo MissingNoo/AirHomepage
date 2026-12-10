@@ -3,8 +3,9 @@ import { compare, hash } from "bcrypt";
 import { debug } from "./main.ts";
 interface ModelData {
   name: string;
-  link: string;
-  downloads : number;
+  filename: string;
+  desc: string;
+  downloads: number;
 }
 interface LoginData {
   id: number;
@@ -31,8 +32,6 @@ function log(msg: any) {
     console.log(msg);
   }
 }
-
-
 
 export async function register_user(
   username: string,
@@ -95,17 +94,46 @@ export async function get_model(name: string) {
     const filter = {
       name: model.name,
     };
-      models.updateOne(filter, {
-        $set: {
-          downloads: model.downloads + 1
-        },
-      });
+    models.updateOne(filter, {
+      $set: {
+        downloads: model.downloads + 1,
+      },
+    });
     return {
       message: "sucess",
-      link : model.link,
-      downloads: model.downloads
+      filename: model.filename,
+      downloads: model.downloads,
     };
   } else {
-      return { message: "Invalid model" };
+    return { message: "Invalid model" };
   }
+}
+
+export async function add_model(data: ModelData) {
+  const db: Db = connect_db();
+  const models = db.collection<ModelData>("Models");
+  await models.insertOne({
+    name : data.name,
+    filename:data.filename,
+    downloads:0,
+    desc:data.desc
+  });
+  /*const model = await models.findOne({ name: name });
+  if (model) {
+    const filter = {
+      name: model.name,
+    };
+    models.updateOne(filter, {
+      $set: {
+        downloads: model.downloads + 1,
+      },
+    });
+    return {
+      message: "sucess",
+      link: model.link,
+      downloads: model.downloads,
+    };
+  } else {
+    return { message: "Invalid model" };
+  }*/
 }

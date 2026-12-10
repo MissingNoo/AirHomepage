@@ -3,8 +3,8 @@ export interface Props {
   text?: string;
   subtext?: string;
   link?: string;
-  button_text? : string;
-  target? : string;
+  button_text?: string;
+  target?: string;
 }
 
 export function Card(props: Props) {
@@ -12,7 +12,7 @@ export function Card(props: Props) {
     props.target = "_blank";
   }
   if (props.button_text == undefined) {
-    props.button_text = "Visit"
+    props.button_text = "Visit";
   }
   return (
     <div className="m-2 card bg-base-300 shadow-sm flex max-h-100 max-w-80">
@@ -23,7 +23,14 @@ export function Card(props: Props) {
         <h2 className="card-title">{props.text}</h2>
         <p>{props.subtext}</p>
         <div className="card-actions justify-end">
-          <a class="btn" target={props.target} href={props.link} f-partial={props.link}>{props.button_text}</a>
+          <a
+            class="btn"
+            target={props.target}
+            href={props.link}
+            f-partial={props.link}
+          >
+            {props.button_text}
+          </a>
         </div>
       </div>
     </div>

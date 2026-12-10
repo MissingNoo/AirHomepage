@@ -3,7 +3,7 @@ import { Head } from "fresh/runtime";
 import { define } from "../utils.ts";
 //import LoadHours from "../islands/LoadHours.tsx";
 
-export default define.page(function Home(ctx:any) {
+export default define.page(function Home(ctx: any) {
   const isAllowed = ctx.state.logged_in;
   //const count = useSignal(3);
   return (
@@ -13,12 +13,14 @@ export default define.page(function Home(ctx:any) {
       </Head>
 
       <div class="">
-        {/*<LoadHours
+        {
+          /*<LoadHours
           hours={ctx.state.hours}
           loggedin={ctx.state.logged_in}
           expected_pay={ctx.state.expected_pay}
         >
-        </LoadHours>*/}
+        </LoadHours>*/
+        }
         {
           /*<p className="m-10 bg-base-100">
           You currently {isAllowed ? "are" : "are not"} logged in
