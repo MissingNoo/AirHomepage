@@ -31,13 +31,13 @@ export default define.page(() => {
       </div>
       <p class="ml-5">Coding Projects</p>
       <div class="m-2 flex not-lg:flex-col">
-        <Card
+        {/*<Card
           image=""
           link="/projects/BH/BH"
           text="Banco de Hora"
           subtext="Calculadora de horas trabalhadas"
         >
-        </Card>
+        </Card>*/}
         <Card
           image=""
           link="https://github.com/MissingNoo/KaraokeSplitter"
