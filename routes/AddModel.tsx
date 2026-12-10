@@ -1,7 +1,7 @@
 import ModelInsert from "@/islands/ModelInsert.tsx";
 import { define } from "@/utils.ts";
 import { Partial } from "fresh/runtime";
-import { fetch_data, getCookie } from "@/utils.ts";
+import { fetch_data } from "@/utils.ts";
 export const handler = define.handlers({
   /*async GET(ctx) {
     const data = await fetch_data({ type: "get_hours", id: ctx.state.id });
@@ -23,7 +23,7 @@ export const handler = define.handlers({
     const desc = form.get("desc")?.toString() ?? "";
     const filename = form.get("filename")?.toString() ?? undefined;
     const downloads = 0;
-    const uuid = getCookie(ctx, "uuid");
+    //const uuid = getCookie(ctx, "uuid");
     const j = {
       type: "add_model",
       name,

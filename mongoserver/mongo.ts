@@ -1,4 +1,4 @@
-import { Db, Int32, MongoClient } from "mongodb";
+import { Db, MongoClient } from "mongodb";
 import { compare, hash } from "bcrypt";
 import { debug } from "./main.ts";
 interface ModelData {
@@ -27,7 +27,7 @@ function connect_db() {
 }
 
 // deno-lint-ignore no-explicit-any
-function log(msg: any) {
+function _log(msg: any) {
   if (debug) {
     console.log(msg);
   }

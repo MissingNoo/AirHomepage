@@ -1,4 +1,4 @@
-// deno-lint-ignore-file no-unused-vars no-explicit-any
+// deno-lint-ignore-file no-explicit-any
 import { HttpError, page } from "fresh";
 import { define, fetch_data } from "../../../utils.ts";
 

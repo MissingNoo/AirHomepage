@@ -47,7 +47,7 @@ async function handler(request: Request): Promise<Response> {
         }
 
         case "add_model": {
-          const res = await add_model(data);
+          await add_model(data);
           return new Response(JSON.stringify({message : "sucess"}), {
             headers: { "Content-Type": "application/json" },
             status: 200,
