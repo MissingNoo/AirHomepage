@@ -21,7 +21,7 @@ export const handler = define.handlers({
 });
 
 export default define.page<typeof handler>(({ data }:any) => {
-  const url = "0; url=" + data.data.link;
+  const url = "0; url=" + data.data.filename;
   return (
     <head>
       <meta http-equiv="refresh" content={url} />
