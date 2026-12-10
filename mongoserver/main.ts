@@ -1,11 +1,7 @@
 import {
-  add_hours,
-  get_day,
-  get_hours,
-  get_pay,
   register_user,
-  update_hours,
   verify_login,
+  get_model
 } from "./mongo.ts";
 import { db_port } from "../settings.ts";
 export const debug = Deno.args[0] == "--debug";
@@ -45,47 +41,9 @@ async function handler(request: Request): Promise<Response> {
           });
         }
 
-        case "update": {
-          await update_hours(data.uuid);
-          return new Response(JSON.stringify({ "message": "updated" }), {
-            headers: { "Content-Type": "application/json" },
-            status: 200,
-          });
-        }
-
-        case "get_day": {
-          const d = await get_day(data);
-          //console.log(d)
-          return new Response(JSON.stringify(d), {
-            headers: { "Content-Type": "application/json" },
-            status: 200,
-          });
-        }
-
-        case "get_hours": {
-          const hours: string = await get_hours(parseInt(data.id)) ?? "00:00";
-          const pay: string = await get_pay(parseInt(data.id)) ?? "0.00";
-          return new Response(
-            JSON.stringify({ hours: hours, expected_pay: pay }),
-            {
-              headers: { "Content-Type": "application/json" },
-              status: 200,
-            },
-          );
-        }
-
-        case "add_hours": {
-          const res = { "message": "" };
-          //console.log("Received POST data:", data);
-          let can_add = true;
-          if (data.day == "" || data.entrada == "" || data.saida == "") {
-            res.message = "Invalid";
-            can_add = false;
-          }
-          if (can_add) {
-            add_hours(data);
-            await update_hours(data.uuid);
-          }
+        case "getmodel": {
+          const res = await get_model(data.name);
+          console.log(data.name);
           return new Response(JSON.stringify(res), {
             headers: { "Content-Type": "application/json" },
             status: 200,

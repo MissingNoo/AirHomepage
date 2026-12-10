@@ -1,9 +1,10 @@
+// deno-lint-ignore-file no-explicit-any
 import { define } from "../utils.ts";
 import { Partial } from "fresh/runtime";
-import VtuberList from "../components/VtuberList.tsx";
+//import VtuberList from "../components/VtuberList.tsx";
 import { HomeMenu } from "../components/HomeMenu.tsx";
 import { Footer } from "../components/Footer.tsx";
-export default define.page(function App({ Component }) {
+export default define.page(function App({ Component } : any) {
   return (
     <html>
       <script src="/scripts.js"></script>
@@ -61,12 +62,11 @@ export default define.page(function App({ Component }) {
                 className="drawer-overlay"
               >
               </label>
-              <ul className="menu bg-base-200 min-h-full flex p-4">
-                {/* Sidebar content here */}
+              {/*<ul className="menu bg-base-200 min-h-full flex p-4">
                 <li>
                   <VtuberList></VtuberList>
                 </li>
-              </ul>
+              </ul>*/}
             </div>
           </div>
         </div>

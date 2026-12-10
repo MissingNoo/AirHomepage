@@ -19,6 +19,9 @@ export function HomeMenu() {
             <a href="/projects">Projects</a>
           </li>
           <li>
+            <a href="/models">3D Models</a>
+          </li>
+          <li>
             <a href="/about">About</a>
           </li>
           <li>

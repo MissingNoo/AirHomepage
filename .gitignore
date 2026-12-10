@@ -14,4 +14,5 @@ vendor/
 #ignore project binaries
 static/vcure/*
 static/maisound
+static/models
 vite.config.ts.time*
