@@ -9,7 +9,7 @@ export default define.page(() => {
         <Card
           image="/EruuClaymieThumb.png"
           link="/api/model/EruuClaymie"
-          text="[WIP]Eruu Claymie"
+          text="Eruu Claymie [WIP][Non-Official]"
           subtext="No face shapekeys and mouth inside not modeled, it's beyond my ability for now (and hands bones are not rigged)"
           button_text="Download"
         >
